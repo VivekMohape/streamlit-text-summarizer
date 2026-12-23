@@ -16,9 +16,8 @@ if "feature" not in st.session_state:
 
 # --- Model Mapping ---
 model_map = {
-    "LLaMA 3 (8B) 🚀": "llama3-8b-8192",
-    "LLaMA 3 (70B) 🚀": "llama3-70b-8192",
-    "Gemma2 (9B) 🚀": "gemma2-9b-it"
+    "GPT-OSS (20B) 🚀": "openai/gpt-oss-20b",
+    "GPT-OSS (120B) 🚀": "openai/gpt-oss-120b"
 }
 
 # --- Pydantic Schema for Structured Output ---
@@ -106,7 +105,7 @@ if run_button:
                 if feature == "Structured Info Extractor":
                     try:
                         structured = client.chat.completions.create(
-                            model="llama3-8b-8192",
+                            model="openai/gpt-oss-20b",
                             response_model=UserInfo,
                             messages=[
                                 {"role": "system", "content": "You are an extractor that converts sentences into structured data."},
